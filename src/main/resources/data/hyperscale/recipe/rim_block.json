@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BIB",
+    "ILI",
+    "BIB"
+  ],
+  "key": {
+    "B": { "item": "minecraft:black_concrete" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "L": { "item": "minecraft:lapis_lazuli" }
+  },
+  "result": { "id": "hyperscale:rim_block", "count": 8 }
+}

@@ -1,0 +1,115 @@
+{
+  "multipart": [
+    {
+      "apply": { "model": "hyperscale:block/rim_block_core" }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|top|top_bottom", "connect": "false" },
+          { "mode": "all|top|top_bottom", "connect": "true", "up": "false", "north": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_top" }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|top|top_bottom", "connect": "false" },
+          { "mode": "all|top|top_bottom", "connect": "true", "up": "false", "east": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_top", "y": 90 }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|top|top_bottom", "connect": "false" },
+          { "mode": "all|top|top_bottom", "connect": "true", "up": "false", "south": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_top", "y": 180 }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|top|top_bottom", "connect": "false" },
+          { "mode": "all|top|top_bottom", "connect": "true", "up": "false", "west": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_top", "y": 270 }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|bottom|top_bottom", "connect": "false" },
+          { "mode": "all|bottom|top_bottom", "connect": "true", "down": "false", "north": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_bottom" }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|bottom|top_bottom", "connect": "false" },
+          { "mode": "all|bottom|top_bottom", "connect": "true", "down": "false", "east": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_bottom", "y": 90 }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|bottom|top_bottom", "connect": "false" },
+          { "mode": "all|bottom|top_bottom", "connect": "true", "down": "false", "south": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_bottom", "y": 180 }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|bottom|top_bottom", "connect": "false" },
+          { "mode": "all|bottom|top_bottom", "connect": "true", "down": "false", "west": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_bottom", "y": 270 }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|sides", "connect": "false" },
+          { "mode": "all|sides", "connect": "true", "north": "false", "west": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_side" }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|sides", "connect": "false" },
+          { "mode": "all|sides", "connect": "true", "north": "false", "east": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_side", "y": 90 }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|sides", "connect": "false" },
+          { "mode": "all|sides", "connect": "true", "south": "false", "east": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_side", "y": 180 }
+    },
+    {
+      "when": {
+        "OR": [
+          { "mode": "all|sides", "connect": "false" },
+          { "mode": "all|sides", "connect": "true", "south": "false", "west": "false" }
+        ]
+      },
+      "apply": { "model": "hyperscale:block/rim_block_edge_side", "y": 270 }
+    }
+  ]
+}

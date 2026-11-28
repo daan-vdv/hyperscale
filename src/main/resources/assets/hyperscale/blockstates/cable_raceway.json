@@ -1,0 +1,55 @@
+{
+  "multipart": [
+    {
+      "apply": { "model": "hyperscale:block/cable_raceway_core" }
+    },
+    {
+      "when": { "north": "cable|machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_arm_north" }
+    },
+    {
+      "when": { "east": "cable|machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_arm_north", "y": 90 }
+    },
+    {
+      "when": { "south": "cable|machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_arm_north", "y": 180 }
+    },
+    {
+      "when": { "west": "cable|machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_arm_north", "y": 270 }
+    },
+    {
+      "when": { "up": "cable|machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_arm_up" }
+    },
+    {
+      "when": { "down": "cable|machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_arm_down" }
+    },
+    {
+      "when": { "north": "machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_coupler" }
+    },
+    {
+      "when": { "east": "machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_coupler", "y": 90 }
+    },
+    {
+      "when": { "south": "machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_coupler", "y": 180 }
+    },
+    {
+      "when": { "west": "machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_coupler", "y": 270 }
+    },
+    {
+      "when": { "up": "machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_coupler", "x": 270 }
+    },
+    {
+      "when": { "down": "machine" },
+      "apply": { "model": "hyperscale:block/cable_raceway_coupler", "x": 90 }
+    }
+  ]
+}

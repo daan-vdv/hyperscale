@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "IYI",
+    "CRC",
+    "IYI"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "Y": { "item": "minecraft:yellow_dye" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": { "id": "hyperscale:cable_raceway", "count": 8 }
+}

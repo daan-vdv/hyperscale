@@ -43,6 +43,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WATERCOOLER_CONTROLLER = ITEMS.registerSimpleBlockItem(ModBlocks.WATERCOOLER_CONTROLLER);
     public static final DeferredItem<BlockItem> WAFER_PRESS = ITEMS.registerSimpleBlockItem(ModBlocks.WAFER_PRESS);
     public static final DeferredItem<BlockItem> LITHOGRAPHY_ETCHER = ITEMS.registerSimpleBlockItem(ModBlocks.LITHOGRAPHY_ETCHER);
+    public static final DeferredItem<BlockItem> RIM_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.RIM_BLOCK);
+    public static final DeferredItem<BlockItem> CONTAINMENT_GLASS = ITEMS.registerSimpleBlockItem(ModBlocks.CONTAINMENT_GLASS);
+    public static final DeferredItem<BlockItem> CABLE_RACEWAY = ITEMS.registerSimpleBlockItem(ModBlocks.CABLE_RACEWAY);
 
     // Semiconductor Fab Intermediates
     public static final DeferredItem<Item> SILICON = ITEMS.registerSimpleItem("silicon", new Item.Properties());

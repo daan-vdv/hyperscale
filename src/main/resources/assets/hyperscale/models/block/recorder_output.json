@@ -7,7 +7,8 @@
   ],
   "textures": {
     "0": "hyperscale:block/recorder_output",
-    "1": "hyperscale:block/recorder_output_anim",
+    "1": "hyperscale:block/recorder_probe_base",
+    "2": "hyperscale:block/recorder_output_anim",
     "particle": "hyperscale:block/recorder_output"
   },
   "elements": [
@@ -95,12 +96,12 @@
       "faces": {
         "north": {
           "uv": [
+            14.5625,
             0,
-            0,
-            2,
-            8
+            16,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "east": {
           "uv": [
@@ -109,43 +110,43 @@
             0.25,
             8
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "south": {
           "uv": [
             0,
             0,
-            2,
-            8
+            1.4375,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "west": {
           "uv": [
             0,
             0,
-            8,
-            8
+            16,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "up": {
           "uv": [
             0,
             0,
-            2,
-            8
+            1.4375,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "down": {
           "uv": [
             0,
             0,
-            2,
-            8
+            1.4375,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         }
       }
     },
@@ -164,30 +165,30 @@
       "faces": {
         "north": {
           "uv": [
-            6,
             0,
-            8,
-            8
+            0,
+            1.4375,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "east": {
           "uv": [
             0,
             0,
-            8,
-            8
+            16,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "south": {
           "uv": [
-            6,
+            14.5625,
             0,
-            8,
-            8
+            16,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "west": {
           "uv": [
@@ -196,25 +197,25 @@
             0.25,
             7.75
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "up": {
           "uv": [
-            6,
+            14.5625,
             0,
-            8,
-            8
+            16,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "down": {
           "uv": [
-            6,
+            14.5625,
             0,
-            8,
-            8
+            16,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         }
       }
     },
@@ -233,12 +234,12 @@
       "faces": {
         "north": {
           "uv": [
+            1,
             0,
-            0,
-            8,
-            2.25
+            15,
+            1.5
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "east": {
           "uv": [
@@ -247,16 +248,16 @@
             16,
             2
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "south": {
           "uv": [
+            1.5,
             0,
-            0.25,
-            8,
-            2.25
+            14.5625,
+            1.5
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "west": {
           "uv": [
@@ -265,16 +266,16 @@
             16,
             2
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "up": {
           "uv": [
-            8,
+            1.5,
             0,
-            16,
-            8
+            14.5625,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "down": {
           "uv": [
@@ -283,7 +284,7 @@
             0.25,
             8
           ],
-          "texture": "#0"
+          "texture": "#1"
         }
       }
     },
@@ -296,18 +297,18 @@
       ],
       "to": [
         14.8,
-        1.4,
+        1.5,
         16
       ],
       "faces": {
         "north": {
           "uv": [
-            0,
-            6.25,
-            8,
-            8
+            1.0625,
+            14.5,
+            15,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "east": {
           "uv": [
@@ -316,16 +317,16 @@
             16,
             10
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "south": {
           "uv": [
-            0,
-            6.25,
-            8,
-            8
+            1.0625,
+            14.5,
+            15,
+            16
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "west": {
           "uv": [
@@ -334,7 +335,7 @@
             16,
             10
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "up": {
           "uv": [
@@ -343,16 +344,16 @@
             8,
             0.25
           ],
-          "texture": "#0"
+          "texture": "#1"
         },
         "down": {
           "uv": [
-            8,
-            8,
-            16,
+            1,
+            0,
+            15,
             16
           ],
-          "texture": "#0"
+          "texture": "#1"
         }
       }
     },
@@ -360,7 +361,7 @@
       "name": "South_Rear_Speaker_Grille",
       "from": [
         1.2,
-        1.4,
+        1.5,
         15.2
       ],
       "to": [
@@ -389,10 +390,10 @@
         },
         "south": {
           "uv": [
-            8,
-            0,
-            16,
-            8
+            0.75,
+            0.75,
+            7.25,
+            7.25
           ],
           "texture": "#0"
         },
@@ -437,7 +438,6 @@
         14.5,
         0.9
       ],
-      "shade": false,
       "faces": {
         "north": {
           "uv": [
@@ -446,7 +446,7 @@
             16,
             16
           ],
-          "texture": "#1"
+          "texture": "#2"
         },
         "east": {
           "uv": [
@@ -455,7 +455,7 @@
             2,
             16
           ],
-          "texture": "#1"
+          "texture": "#2"
         },
         "south": {
           "uv": [
@@ -464,7 +464,7 @@
             16,
             16
           ],
-          "texture": "#1"
+          "texture": "#2"
         },
         "west": {
           "uv": [
@@ -473,7 +473,7 @@
             2,
             16
           ],
-          "texture": "#1"
+          "texture": "#2"
         },
         "up": {
           "uv": [
@@ -482,7 +482,7 @@
             16,
             2
           ],
-          "texture": "#1"
+          "texture": "#2"
         },
         "down": {
           "uv": [
@@ -491,7 +491,7 @@
             16,
             2
           ],
-          "texture": "#1"
+          "texture": "#2"
         }
       }
     }

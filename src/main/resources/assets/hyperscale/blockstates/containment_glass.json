@@ -1,0 +1,79 @@
+{
+  "multipart": [
+    {
+      "apply": { "model": "hyperscale:block/containment_glass_post" }
+    },
+    {
+      "when": { "north": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_arm" }
+    },
+    {
+      "when": { "east": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_arm", "y": 90 }
+    },
+    {
+      "when": { "south": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_arm", "y": 180 }
+    },
+    {
+      "when": { "west": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_arm", "y": 270 }
+    },
+    {
+      "when": { "north": "wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_wall_frame" }
+    },
+    {
+      "when": { "east": "wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_wall_frame", "y": 90 }
+    },
+    {
+      "when": { "south": "wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_wall_frame", "y": 180 }
+    },
+    {
+      "when": { "west": "wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_wall_frame", "y": 270 }
+    },
+    {
+      "when": { "top_frame": "true" },
+      "apply": { "model": "hyperscale:block/containment_glass_top_center" }
+    },
+    {
+      "when": { "top_frame": "true", "north": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_top_arm" }
+    },
+    {
+      "when": { "top_frame": "true", "east": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_top_arm", "y": 90 }
+    },
+    {
+      "when": { "top_frame": "true", "south": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_top_arm", "y": 180 }
+    },
+    {
+      "when": { "top_frame": "true", "west": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_top_arm", "y": 270 }
+    },
+    {
+      "when": { "bottom_frame": "true" },
+      "apply": { "model": "hyperscale:block/containment_glass_bottom_center" }
+    },
+    {
+      "when": { "bottom_frame": "true", "north": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_bottom_arm" }
+    },
+    {
+      "when": { "bottom_frame": "true", "east": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_bottom_arm", "y": 90 }
+    },
+    {
+      "when": { "bottom_frame": "true", "south": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_bottom_arm", "y": 180 }
+    },
+    {
+      "when": { "bottom_frame": "true", "west": "pane|wall" },
+      "apply": { "model": "hyperscale:block/containment_glass_bottom_arm", "y": 270 }
+    }
+  ]
+}

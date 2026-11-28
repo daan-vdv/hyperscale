@@ -31,6 +31,9 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.IMAGE_REGISTRY.get());
                         output.accept(ModItems.BACKUP_GENERATOR.get());
                         output.accept(ModItems.CABLE.get());
+                        output.accept(ModItems.CABLE_RACEWAY.get());
+                        output.accept(ModItems.RIM_BLOCK.get());
+                        output.accept(ModItems.CONTAINMENT_GLASS.get());
                         output.accept(ModItems.SERVER_FAN.get());
                         output.accept(ModItems.WATERCOOLER_CONTROLLER.get());
                         output.accept(ModItems.WAFER_PRESS.get());

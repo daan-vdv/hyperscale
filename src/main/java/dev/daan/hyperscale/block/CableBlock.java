@@ -238,7 +238,8 @@ public class CableBlock extends Block implements SimpleWaterloggedBlock {
         if (neighborState.isAir()) {
             return CableConnection.NONE;
         }
-        if (neighborState.getBlock() instanceof CableBlock) {
+        if (neighborState.getBlock() instanceof CableBlock
+                || neighborState.getBlock() instanceof CableRacewayBlock) {
             return CableConnection.CABLE;
         }
         if (isConnectableMachine(level, neighborPos, direction, neighborState)) {
@@ -253,7 +254,9 @@ public class CableBlock extends Block implements SimpleWaterloggedBlock {
             Direction directionFromCable,
             BlockState neighborState
     ) {
-        if (neighborState.is(ModBlocks.RECORDER_CASING.get())) {
+        if (neighborState.is(ModBlocks.RECORDER_CASING.get())
+                || neighborState.is(ModBlocks.RIM_BLOCK.get())
+                || neighborState.is(ModBlocks.CONTAINMENT_GLASS.get())) {
             return false;
         }
         if (Hyperscale.MOD_ID.equals(BuiltInRegistries.BLOCK.getKey(neighborState.getBlock()).getNamespace())) {

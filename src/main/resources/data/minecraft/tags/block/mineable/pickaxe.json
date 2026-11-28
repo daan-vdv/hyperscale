@@ -18,6 +18,9 @@
     "hyperscale:server_fan",
     "hyperscale:watercooler_controller",
     "hyperscale:wafer_press",
-    "hyperscale:lithography_etcher"
+    "hyperscale:lithography_etcher",
+    "hyperscale:rim_block",
+    "hyperscale:containment_glass",
+    "hyperscale:cable_raceway"
   ]
 }

@@ -1,5 +1,8 @@
 {
   "variants": {
-    "": { "model": "hyperscale:block/image_registry" }
+    "facing=north": { "model": "hyperscale:block/image_registry" },
+    "facing=east":  { "model": "hyperscale:block/image_registry", "y": 90 },
+    "facing=south": { "model": "hyperscale:block/image_registry", "y": 180 },
+    "facing=west":  { "model": "hyperscale:block/image_registry", "y": 270 }
   }
 }

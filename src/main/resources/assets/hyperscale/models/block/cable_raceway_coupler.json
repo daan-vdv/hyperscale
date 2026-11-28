@@ -1,0 +1,79 @@
+{
+  "credit": "Made with Blockbench",
+  "textures": {
+    "0": "hyperscale:block/cable_raceway_tray",
+    "1": "hyperscale:block/cable_raceway_fiber",
+    "particle": "hyperscale:block/cable_raceway_tray"
+  },
+  "elements": [
+    {
+      "name": "North_Coupler",
+      "from": [
+        4.7,
+        4.7,
+        0
+      ],
+      "to": [
+        11.3,
+        11.3,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

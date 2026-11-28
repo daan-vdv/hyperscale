@@ -1,6 +1,12 @@
 {
   "variants": {
-    "mode=input": { "model": "hyperscale:block/port_input" },
-    "mode=output": { "model": "hyperscale:block/port_output" }
+    "facing=north,mode=input":  { "model": "hyperscale:block/port_input" },
+    "facing=east,mode=input":   { "model": "hyperscale:block/port_input", "y": 90 },
+    "facing=south,mode=input":  { "model": "hyperscale:block/port_input", "y": 180 },
+    "facing=west,mode=input":   { "model": "hyperscale:block/port_input", "y": 270 },
+    "facing=north,mode=output": { "model": "hyperscale:block/port_output" },
+    "facing=east,mode=output":  { "model": "hyperscale:block/port_output", "y": 90 },
+    "facing=south,mode=output": { "model": "hyperscale:block/port_output", "y": 180 },
+    "facing=west,mode=output":  { "model": "hyperscale:block/port_output", "y": 270 }
   }
 }

@@ -3,6 +3,9 @@ package dev.daan.hyperscale.registry;
 import dev.daan.hyperscale.Hyperscale;
 import dev.daan.hyperscale.block.BackupGeneratorBlock;
 import dev.daan.hyperscale.block.CableBlock;
+import dev.daan.hyperscale.block.CableRacewayBlock;
+import dev.daan.hyperscale.block.ConfigurableRimBlock;
+import dev.daan.hyperscale.block.ContainmentGlassPartitionBlock;
 import dev.daan.hyperscale.block.DecorativeFacingBlock;
 import dev.daan.hyperscale.block.DriveBayBlock;
 import dev.daan.hyperscale.block.FluidPortBlock;
@@ -43,7 +46,7 @@ public final class ModBlocks {
     public static final DeferredBlock<DriveBayBlock> DRIVE_BAY = BLOCKS.register("drive_bay",
             () -> new DriveBayBlock(machine(MapColor.COLOR_GRAY).noOcclusion()));
     public static final DeferredBlock<ImageRegistryBlock> IMAGE_REGISTRY = BLOCKS.register("image_registry",
-            () -> new ImageRegistryBlock(machine(MapColor.COLOR_CYAN)));
+            () -> new ImageRegistryBlock(machine(MapColor.COLOR_CYAN).noOcclusion()));
     public static final DeferredBlock<RecorderBlock> RECORDER = BLOCKS.register("recorder",
             () -> new RecorderBlock(machine(MapColor.COLOR_PURPLE).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<ProbeBlock> RECORDER_INPUT = BLOCKS.register("recorder_input",
@@ -79,6 +82,20 @@ public final class ModBlocks {
             () -> new WaferPressBlock(machine(MapColor.COLOR_CYAN)));
     public static final DeferredBlock<LithographyEtcherBlock> LITHOGRAPHY_ETCHER = BLOCKS.register("lithography_etcher",
             () -> new LithographyEtcherBlock(machine(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<ConfigurableRimBlock> RIM_BLOCK = BLOCKS.register("rim_block",
+            () -> new ConfigurableRimBlock(machine(MapColor.COLOR_BLACK)));
+    public static final DeferredBlock<ContainmentGlassPartitionBlock> CONTAINMENT_GLASS = BLOCKS.register("containment_glass",
+            () -> new ContainmentGlassPartitionBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(1.0F, 4.0F)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .isValidSpawn((state, level, pos, entityType) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)));
+    public static final DeferredBlock<CableRacewayBlock> CABLE_RACEWAY = BLOCKS.register("cable_raceway",
+            () -> new CableRacewayBlock(machine(MapColor.COLOR_YELLOW)));
 
     private ModBlocks() {
     }
