@@ -55,4 +55,6 @@ jobs:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           MODRINTH_CHANGELOG: ${{ github.event.head_commit.message }}
         run: |
-          ./gradlew modrinthSyncBody modrinth --no-configuration-cache
+          # Version upload only (CREATE_VERSION). Body sync needs PROJECT_WRITE and is optional —
+          # keep the Modrinth page description edited on the site / via docs/modrinth.md locally.
+          ./gradlew modrinth --no-configuration-cache
