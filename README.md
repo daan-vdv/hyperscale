@@ -8,7 +8,7 @@
 
 ## Installing (Playtest)
 
-1. Download the latest `hyperscale-*.jar` from [GitHub Releases](https://github.com/daan-vdv/hyperscale/releases).
+1. Download the latest `hyperscale-*.jar` from [Modrinth](https://modrinth.com/mod/hyperscale) (preferred — download stats) or [GitHub Releases](https://github.com/daan-vdv/hyperscale/releases).
 2. Drop it into your **Minecraft 1.21.1 (NeoForge)** `mods/` folder (works standalone or inside packs like ATM10 / ATM10TTS).
 3. **Recommended companion mods:** JEI (full Wafer Press & Lithography recipe support), Jade (live cluster/rack/watercooler tooltips), and any FE power mod (e.g., Mekanism, AE2).
 4. Press **`L`** in-game and open the **Hyperscale** advancement tab for a guided progression tree.
@@ -20,7 +20,7 @@
   - Press **Silicon Wafers**, **PCBs**, **Doped Wafers**, and **EUV Quantum Wafers** in the `Wafer Press`.
   - Etch **Logic, Memory, NAND, Tensor, and Quantum Dies** in the `Lithography Etcher` using reusable **Photomasks** (plus Water for EUV chips).
   - *Recursive bonus:* You can encase your own Silicon Fab in `Compiler Casing` to virtualize chip manufacturing!
-- **Image Compiler & Sealed Test Chamber:** Encase any vanilla or modded automation (Furnaces, Mekanism machines, Wafer Presses, etc.) in `Compiler Casing` with `Recorder Input` / `Recorder Output` probes (plus `Fluid Probes` and `Compiler Power Port`). After 3 verified calibration runs (with full interior item, fluid, energy, `ItemEntity`, and block-integrity verification), the factory is compiled onto an **Image Card**.
+- **Image Compiler & Sealed Test Chamber:** Encase any vanilla or modded automation (Furnaces, Mekanism machines, Wafer Presses, etc.) in `Compiler Casing` with `Recorder Input` / `Recorder Output` probes (plus `Fluid Probes` and `Compiler Power Port`). After 3 verified calibration runs (with full interior item, fluid, energy, `ItemEntity`, and block-integrity verification), the factory is compiled onto an **Image Card**. Each successful run is written onto the Empty Image Card, so a failed later run does not force a full restart.
 - **Multi-Container Orchestrator (`Interface`):** Deploy multiple images in parallel with **uncapped replicas**, live **RAM / vCPU / GPU / Storage / Power / Temperature / PUE** telemetry, per-container **Eco / Balanced / Overclock** profiles, and an AE2-style **Storage Browser** tab.
 - **Overlapping Hardware Tiers (`Server Rack` — 4 Slots):**
   - **CPUs** (`4c Edge` → `128c Quantum`), **RAM** (`4 GB DDR4` → `512 GB DDR3/DDR5 ECC`), and optional **GPUs** (`Compute` / `Datacenter` / `Tensor`).

@@ -25,7 +25,7 @@ Instead of scaling physical machines, capture a working machine *once*:
 
 1. Build a hollow sealed box of <ItemLink id="recorder_casing" /> with an <ItemLink id="recorder" /> in the outer wall.
 2. Put your working factory inside (for example, a Furnace or modded crusher), with <ItemLink id="recorder_input" /> and <ItemLink id="recorder_output" /> probes attached.
-3. Insert an <ItemLink id="empty_image_card" /> into the compiler, load inputs, and run **3 verified calibration cycles** to produce a compiled <ItemLink id="image" /> card.
+3. Insert an <ItemLink id="empty_image_card" /> into the compiler, load inputs, and run **3 verified calibration cycles** to produce a compiled <ItemLink id="image" /> card. Each successful run is saved on the card, so a failed later attempt does not wipe earlier progress.
 
 See [Factory Capturing](capturing/index.md) for step-by-step instructions and a 3D chamber diagram.
 

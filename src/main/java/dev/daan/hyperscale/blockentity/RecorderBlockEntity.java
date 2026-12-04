@@ -15,6 +15,7 @@ import dev.daan.hyperscale.HyperscaleConfig;
 import dev.daan.hyperscale.block.ProbeBlock;
 import dev.daan.hyperscale.block.ProbeMode;
 import dev.daan.hyperscale.block.RecorderBlock;
+import dev.daan.hyperscale.hall.CalibrationProgress;
 import dev.daan.hyperscale.hall.ProcessImage;
 import dev.daan.hyperscale.menu.StorageKind;
 import dev.daan.hyperscale.menu.StorageMenu;
@@ -569,14 +570,8 @@ public class RecorderBlockEntity extends InventoryBlockEntity {
             return;
         }
 
-        this.patternInputs.clear();
-        this.patternOutputs.clear();
-        this.patternFluidInputs.clear();
-        this.patternFluidOutputs.clear();
-        this.matched = 0;
-        this.tickSum = 0;
-        this.energySum = 0L;
-        this.patternEnergy = -1L;
+        // Resume from metadata already written onto the empty card after earlier successful runs.
+        this.loadCalibrationFromCard(card);
         this.phase = RecordPhase.LEARNING;
         this.beginRun();
     }
@@ -657,7 +652,11 @@ public class RecorderBlockEntity extends InventoryBlockEntity {
                 this.setStatus(RecordStatus.INTERRUPTED, "");
             }
         }
-        if (this.phase != RecordPhase.LEARNING || this.awaitingContinue) {
+        if (this.phase != RecordPhase.LEARNING) {
+            this.syncMatchedDisplayFromCard();
+            return;
+        }
+        if (this.awaitingContinue) {
             return;
         }
         if (this.runTicks % 10 == 0) {
@@ -752,6 +751,7 @@ public class RecorderBlockEntity extends InventoryBlockEntity {
         this.energySum += this.cycleEnergy;
         this.matched++;
         this.clearCycle();
+        this.writeCalibrationToCard();
         if (this.matched >= RecordLimits.CYCLES) {
             this.finish();
             return;
@@ -901,6 +901,64 @@ public class RecorderBlockEntity extends InventoryBlockEntity {
         this.runTicks = 0;
         this.settleTicks = 0;
         this.driftTicks = 0;
+    }
+
+    private void loadCalibrationFromCard(ItemStack card) {
+        this.patternInputs.clear();
+        this.patternOutputs.clear();
+        this.patternFluidInputs.clear();
+        this.patternFluidOutputs.clear();
+        this.matched = 0;
+        this.tickSum = 0;
+        this.energySum = 0L;
+        this.patternEnergy = -1L;
+
+        CalibrationProgress progress = card.get(ModDataComponents.CALIBRATION_PROGRESS.get());
+        if (progress == null || !progress.hasPattern() || progress.matched() >= RecordLimits.CYCLES) {
+            return;
+        }
+        this.matched = progress.matched();
+        this.tickSum = progress.tickSum();
+        this.energySum = progress.energySum();
+        this.patternEnergy = progress.patternEnergy();
+        this.patternInputs.putAll(progress.inputMap());
+        this.patternOutputs.putAll(progress.outputMap());
+        this.patternFluidInputs.putAll(progress.fluidInputMap());
+        this.patternFluidOutputs.putAll(progress.fluidOutputMap());
+    }
+
+    private void writeCalibrationToCard() {
+        ItemStack card = this.items.getStackInSlot(0);
+        if (!card.is(ModItems.EMPTY_IMAGE_CARD.get()) || this.matched <= 0) {
+            return;
+        }
+        card.set(ModDataComponents.CALIBRATION_PROGRESS.get(), new CalibrationProgress(
+                this.matched,
+                this.tickSum,
+                this.energySum,
+                this.patternEnergy,
+                ItemTotals.freeze(this.patternInputs),
+                ItemTotals.freeze(this.patternOutputs),
+                ItemTotals.freezeFluids(this.patternFluidInputs),
+                ItemTotals.freezeFluids(this.patternFluidOutputs)
+        ));
+        this.items.setStackInSlot(0, card);
+    }
+
+    /** Keep the GUI run counter in sync with card metadata when not actively learning. */
+    private void syncMatchedDisplayFromCard() {
+        ItemStack card = this.items.getStackInSlot(0);
+        int nextMatched = 0;
+        if (card.is(ModItems.EMPTY_IMAGE_CARD.get())) {
+            CalibrationProgress progress = card.get(ModDataComponents.CALIBRATION_PROGRESS.get());
+            if (progress != null && progress.hasPattern() && progress.matched() < RecordLimits.CYCLES) {
+                nextMatched = progress.matched();
+            }
+        }
+        if (nextMatched != this.matched) {
+            this.matched = nextMatched;
+            this.sync();
+        }
     }
 
     private void setStatus(RecordStatus status, String detail) {

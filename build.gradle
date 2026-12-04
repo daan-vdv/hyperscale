@@ -3,6 +3,7 @@ plugins {
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.148'
     id 'idea'
+    id 'com.modrinth.minotaur' version '2.+'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -173,6 +174,49 @@ publishing {
             url "file://${project.projectDir}/repo"
         }
     }
+}
+
+def modrinthVersion = project.version.toString()
+def modrinthVersionLower = modrinthVersion.toLowerCase()
+def modrinthChannel = 'release'
+if (modrinthVersionLower.contains('alpha')) {
+    modrinthChannel = 'alpha'
+} else if (modrinthVersionLower.contains('beta')) {
+    modrinthChannel = 'beta'
+}
+
+def modrinthChangelog = System.getenv('MODRINTH_CHANGELOG')
+if (!modrinthChangelog) {
+    def tag = System.getenv('GITHUB_REF_NAME')
+    modrinthChangelog = tag
+            ? "GitHub release ${tag}. See https://github.com/daan-vdv/hyperscale/releases/tag/${tag}"
+            : 'See https://github.com/daan-vdv/hyperscale/releases for details.'
+}
+
+modrinth {
+    token = System.getenv('MODRINTH_TOKEN')
+    projectId = findProperty('modrinth_project_id') ?: 'hyperscale'
+    versionNumber = modrinthVersion
+    versionName = "${mod_name} ${modrinthVersion}"
+    versionType = modrinthChannel
+    uploadFile = jar
+    gameVersions = [minecraft_version]
+    loaders = ['neoforge']
+    changelog = modrinthChangelog
+    syncBodyFrom = rootProject.file('docs/modrinth.md').getText('UTF-8')
+    dependencies {
+        optional.project 'jei'
+        optional.project 'jade'
+        optional.project 'guideme'
+    }
+}
+
+tasks.named('modrinth').configure {
+    notCompatibleWithConfigurationCache('Minotaur is not configuration-cache compatible')
+}
+
+tasks.named('modrinthSyncBody').configure {
+    notCompatibleWithConfigurationCache('Minotaur is not configuration-cache compatible')
 }
 
 tasks.withType(JavaCompile).configureEach {

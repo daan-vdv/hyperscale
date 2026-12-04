@@ -2,6 +2,7 @@ package dev.daan.hyperscale.registry;
 
 import com.mojang.serialization.Codec;
 import dev.daan.hyperscale.Hyperscale;
+import dev.daan.hyperscale.hall.CalibrationProgress;
 import dev.daan.hyperscale.hall.FurnaceImage;
 import dev.daan.hyperscale.hall.ProcessImage;
 import dev.daan.hyperscale.item.DriveContents;
@@ -26,6 +27,12 @@ public final class ModDataComponents {
             COMPONENTS.register("process_image", () -> DataComponentType.<ProcessImage>builder()
                     .persistent(ProcessImage.CODEC)
                     .networkSynchronized(ProcessImage.STREAM_CODEC)
+                    .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CalibrationProgress>> CALIBRATION_PROGRESS =
+            COMPONENTS.register("calibration_progress", () -> DataComponentType.<CalibrationProgress>builder()
+                    .persistent(CalibrationProgress.CODEC)
+                    .networkSynchronized(CalibrationProgress.STREAM_CODEC)
                     .build());
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> BINDER_TARGET =

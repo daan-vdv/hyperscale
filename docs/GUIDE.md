@@ -46,14 +46,17 @@ To turn any physical vanilla or modded automation into a portable **Image Card**
 2. Load your input batch into the **Recorder Input** probe(s) (you can open probes remotely from the Compiler GUI's **Main** or **3D** tab!).
    - *Example (Furnace):* Put `8× Raw Iron` in Input #1 (top of furnace) and `1× Coal` in Input #2 (side of furnace).
 3. Click **Start**. The chamber seals and locks until the run settles.
-4. Once Run `1/3` finishes, reload the **exact same input batch** and click **Next run** for Runs `2/3` and `3/3`.
+4. Once Run `1/3` finishes, the success is **written onto the Empty Image Card** (hover it to see progress + recorded I/O). Reload the **exact same input batch** and click **Next run** for Runs `2/3` and `3/3`.
 5. After 3 matching runs, your **Image Card** is written! You can now tear down the physical factory.
+
+> **Progress is saved per successful run.** If Run 2 fails (mismatch, drift, seal break, etc.), take a breath — Run 1 is still on the card. Fix the issue, reinsert the same card, load inputs again, and press **Start** to continue from `1/3`. Want a clean slate? Craft a fresh Empty Image Card.
 
 ### Common Compiler Errors & Fixes
 | Status Message | Cause & Fix |
 |---|---|
 | *Encase the factory in Compiler Casing* | The outer shell has a gap or corner missing. Every face and edge of the hollow box must be `Compiler Casing`, `Image Compiler`, or `Compiler Power Port`. |
-| *Storage changed / Interior fluid changed* | An internal machine or chest did not return to its exact starting state after the run (e.g., leftover fuel/items or a hidden buffer draining). Make sure your batch cleanly completes with zero leftover drift. |
+| *Storage changed / Interior fluid changed* | An internal machine or chest did not return to its exact starting state after the run (e.g., leftover fuel/items or a hidden buffer draining). Make sure your batch cleanly completes with zero leftover drift. Earlier successful runs on the card are kept. |
+| *That run did not match* | Run 2 or 3 differed from the pattern saved on the card. Reload the exact same input counts; progress from earlier runs stays on the card. |
 | *Interior power dropped without refill* | An interior machine used stored FE without being topped back up through a `Compiler Power Port`. |
 | *Blocks inside the casing were modified or destroyed* | A block inside the chamber was placed, broken, or blown up during sampling. |
 | *Forbidden block inside* | A wireless/cross-dimensional block (e.g., Quantum Entangloporter, Ender Chest, Flux Point) is in `#hyperscale:compiler_forbidden`. |
