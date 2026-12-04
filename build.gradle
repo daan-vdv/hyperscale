@@ -195,7 +195,7 @@ if (!modrinthChangelog) {
 
 modrinth {
     token = System.getenv('MODRINTH_TOKEN')
-    projectId = findProperty('modrinth_project_id') ?: 'hyperscale'
+    projectId = findProperty('modrinth_project_id') ?: 'hyperscale-datacenter'
     versionNumber = modrinthVersion
     versionName = "${mod_name} ${modrinthVersion}"
     versionType = modrinthChannel

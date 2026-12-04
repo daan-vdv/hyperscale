@@ -8,7 +8,7 @@
 
 ## Installing (Playtest)
 
-1. Download the latest `hyperscale-*.jar` from [Modrinth](https://modrinth.com/mod/hyperscale) (preferred — download stats) or [GitHub Releases](https://github.com/daan-vdv/hyperscale/releases).
+1. Download the latest `hyperscale-*.jar` from [Modrinth](https://modrinth.com/mod/hyperscale-datacenter) (preferred — download stats) or [GitHub Releases](https://github.com/daan-vdv/hyperscale/releases).
 2. Drop it into your **Minecraft 1.21.1 (NeoForge)** `mods/` folder (works standalone or inside packs like ATM10 / ATM10TTS).
 3. **Recommended companion mods:** JEI (full Wafer Press & Lithography recipe support), Jade (live cluster/rack/watercooler tooltips), and any FE power mod (e.g., Mekanism, AE2).
 4. Press **`L`** in-game and open the **Hyperscale** advancement tab for a guided progression tree.
